@@ -4,7 +4,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>Reservation – Tandoori House</title>
+  <title data-key="reservationPage.title">Reservation – Tandoori House</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Marcellus&display=swap" rel="stylesheet">
@@ -22,7 +22,7 @@
         <path d="M14 1c1 6 9 9 9 19a9 9 0 0 1-18 0c0-4 2-6 4-8 0 3 1 4 3 5-1-6 0-11 2-16z" fill="#D9A93A" />
         <path d="M14 33a5 5 0 0 1-5-5c0-3 3-4 4-7 2 2 6 4 6 7a5 5 0 0 1-5 5z" fill="#8a5a0b" />
       </svg>
-      <span>Tandoori House<small>CLAY OVEN GRILL</small></span>
+      <span><b data-key="brand.name">Tandoori House</b><small data-key="brand.tagline">CLAY OVEN GRILL</small></span>
     </a>
     <nav class="main" aria-label="Main">
       <a href="index.html#home">Home</a>
@@ -39,6 +39,7 @@
         </svg><em id="cartCount">0</em></a>
       <button class="burger" id="open" aria-label="Open menu" aria-expanded="false" aria-controls="side"><span></span><span></span><span></span></button>
     </div>
+    <button id="admin-login-btn" type="button" class="btn line">Admin Sign In</button>
   </header>
 
   <div class="scrim" id="scrim"></div>
@@ -51,7 +52,7 @@
       <li><a href="reservation.html">Reservation</a></li>
       <li><a href="contact.html">Contact</a></li>
     </ul>
-    <p><b>Open daily</b> 12 pm – 12 am<br>Call to book: 0300 123 4567</p>
+    <p><b data-key="side.hoursLabel">Open daily</b> <span data-key="side.hours">12 pm – 12 am</span><br><span data-key="side.callLabel">Call to book:</span> <span data-key="contact.phone">0300 123 4567</span></p>
   </aside>
 
   <!-- The little cart card -->
@@ -80,24 +81,23 @@
   </div>
 
   <main>
-    <!-- The hero and the form share one background picture (images/reservation-hero.jpg). It stays put while the form scrolls over it -->
     <div class="rs-wrap">
-      <div class="rs-bg"><img src="images/reservation-hero.jpeg" alt="" aria-hidden="true" onerror="this.remove()"></div>
+      <div class="rs-bg"><img data-img-key="reservation.heroBg" src="images/reservation-hero.jpeg" alt="" aria-hidden="true" onerror="this.remove()"></div>
 
       <!-- 1. Hero -->
       <section class="hero rs-hero" id="top">
         <div class="hero-in">
-          <span class="tag">Reservations</span>
-          <h1>Reserve your table <em>by the fire</em> and let the feast begin</h1>
-          <p class="lead">Birthdays, family dinners or a quiet night out. Tell us when you are coming and we will keep a warm seat ready beside the clay oven. <b>It takes less than a minute.</b></p>
+          <span class="tag" data-key="reservation.tag">Reservations</span>
+          <h1 data-key="reservation.title">Reserve your table by the fire and let the feast begin</h1>
+          <p class="lead" data-key="reservation.lead">Birthdays, family dinners or a quiet night out. Tell us when you are coming and we will keep a warm seat ready beside the clay oven. It takes less than a minute.</p>
           <div class="cta">
             <a href="#book" class="btn solid big">Book a table <span class="btn-arrow" aria-hidden="true">↓</span></a>
-            <a href="tel:+923001234567" class="btn line big"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z" /></svg>Call 0300 123 4567</a>
+            <a href="tel:+923001234567" class="btn line big"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z" /></svg>Call <span data-key="contact.phone">0300 123 4567</span></a>
           </div>
           <ul class="rs-facts">
-            <li>Open daily · 12 pm – 12 am</li>
-            <li>Dine in · Takeaway · Delivery</li>
-            <li>Family friendly</li>
+            <li data-key="contact.hours">Every day, 12 pm – 12 am</li>
+            <li data-key="hero.service">Dine in · Takeaway · Delivery</li>
+            <li data-key="about.chip1">Family friendly</li>
           </ul>
         </div>
       </section>
@@ -105,16 +105,16 @@
       <!-- 2. Heading + picture on the left, form on the right -->
       <section class="rs-stage" id="book">
         <div class="rs-side">
-          <h2>Your table awaits</h2>
+          <h2 data-key="reservation.sideTitle">Your table awaits</h2>
           <figure class="rs-photo" style="margin:0">
-            <div class="pic"><img src="images/reservation-side.jpeg" alt="A candle-lit table at Tandoori House" onerror="this.remove()"></div>
-            <figcaption>Open daily · 12 pm – 12 am</figcaption>
+            <div class="pic"><img data-img-key="reservation.sidePhoto" src="images/reservation-side.jpeg" alt="A candle-lit table at Tandoori House" onerror="this.remove()"></div>
+            <figcaption data-key="contact.hours">Every day, 12 pm – 12 am</figcaption>
           </figure>
         </div>
 
         <div class="rs-card light">
-          <small class="rs-label">RESERVE A TABLE</small>
-          <h3>Tell us about your visit</h3>
+          <small class="rs-label" data-key="reservation.formKicker">RESERVE A TABLE</small>
+          <h3 data-key="reservation.formTitle">Tell us about your visit</h3>
           <form id="rsform" novalidate>
             <div class="rs-row">
               <label class="fld">Full name<input type="text" id="rsName" name="name" required autocomplete="name" placeholder="e.g. Ayesha Khan"></label>
@@ -132,7 +132,7 @@
                 <option>More than 10 guests</option>
               </select>
             </label>
-            <p class="rs-hint">We are open every day from 12 pm to 12 am. Groups of more than 10, please call us.</p>
+            <p class="rs-hint" data-key="reservation.hint">We are open every day from 12 pm to 12 am. Groups of more than 10, please call us.</p>
             <button class="btn solid big" type="submit">Confirm reservation <span class="btn-arrow" aria-hidden="true">→</span></button>
             <p class="rs-note" id="rsNote" role="status"></p>
           </form>
@@ -146,12 +146,12 @@
       <div>
         <a href="index.html#home" class="logo" aria-label="Tandoori House home">
           <svg viewBox="0 0 28 34" fill="none" aria-hidden="true">
-        <path d="M14 1c1 6 9 9 9 19a9 9 0 0 1-18 0c0-4 2-6 4-8 0 3 1 4 3 5-1-6 0-11 2-16z" fill="#D9A93A" />
-        <path d="M14 33a5 5 0 0 1-5-5c0-3 3-4 4-7 2 2 6 4 6 7a5 5 0 0 1-5 5z" fill="#8a5a0b" />
-      </svg>
-          <span>Tandoori House<small>CLAY OVEN GRILL</small></span>
+            <path d="M14 1c1 6 9 9 9 19a9 9 0 0 1-18 0c0-4 2-6 4-8 0 3 1 4 3 5-1-6 0-11 2-16z" fill="#D9A93A" />
+            <path d="M14 33a5 5 0 0 1-5-5c0-3 3-4 4-7 2 2 6 4 6 7a5 5 0 0 1-5 5z" fill="#8a5a0b" />
+          </svg>
+          <span><b data-key="brand.name">Tandoori House</b><small data-key="brand.tagline">CLAY OVEN GRILL</small></span>
         </a>
-        <p>Juicy kebabs, smoky tikka and fresh naan from our traditional clay oven, served with a warm welcome.</p>
+        <p data-key="footer.about">Juicy kebabs, smoky tikka and fresh naan from our traditional clay oven, served with a warm welcome.</p>
         <div class="social"><a href="#">Facebook</a><a href="#">Instagram</a><a href="#">TikTok</a></div>
       </div>
       <div>
@@ -168,25 +168,46 @@
       <div>
         <h4>Visit us</h4>
         <ul>
-          <li><b>Address</b><br>Gulberg, Lahore, Punjab</li>
-          <li><b>Phone</b><br><a href="tel:+923001234567">0300 123 4567</a></li>
-          <li><b>Email</b><br><a href="mailto:hello@tandoorihouse.com">hello@tandoorihouse.com</a></li>
+          <li><b>Address</b><br><span data-key="contact.address">Gulberg, Lahore, Punjab</span></li>
+          <li><b>Phone</b><br><a href="tel:+923001234567" data-key="contact.phone">0300 123 4567</a></li>
+          <li><b>Email</b><br><a href="mailto:hello@tandoorihouse.com" data-key="contact.email">hello@tandoorihouse.com</a></li>
         </ul>
       </div>
       <div>
         <h4>Opening hours</h4>
         <ul>
-          <li><b>Every day</b><br>12 pm – 12 am</li>
-          <li>Dine in · Takeaway · Delivery</li>
+          <li><b data-key="footer.days">Every day</b><br><span data-key="hero.openTime">12 pm – 12 am</span></li>
+          <li data-key="hero.service">Dine in · Takeaway · Delivery</li>
         </ul>
       </div>
     </div>
-    <div class="copy"><span>&copy; 2026 Tandoori House. All rights reserved.</span><span>Fired in clay, made with love.</span></div>
+    <div class="copy"><span data-key="footer.copy">&copy; 2026 Tandoori House. All rights reserved.</span><span data-key="footer.tag">Fired in clay, made with love.</span></div>
   </footer>
+
+  <dialog id="admin-login-dialog">
+    <form id="admin-login-form" method="dialog">
+      <h3>Admin Sign In</h3>
+      <label>Email <input type="email" name="email" required /></label>
+      <label>Password <input type="password" name="password" required /></label>
+      <menu>
+        <button type="button" id="cancel-login">Cancel</button>
+        <button type="submit" class="btn">Sign In</button>
+      </menu>
+      <p id="login-error" role="alert"></p>
+    </form>
+  </dialog>
+
+  <aside id="admin-dashboard" hidden aria-label="Admin Dashboard">
+    <div class="admin-head">
+      <h2>Admin Dashboard</h2>
+      <button id="admin-logout-btn" type="button">Sign Out</button>
+    </div>
+  </aside>
+
   <script src="cart.js"></script>
   <script src="site.js"></script>
   <script src="reservation.js"></script>
-
+  <script src="admin.js"></script>
 </body>
 
 </html>

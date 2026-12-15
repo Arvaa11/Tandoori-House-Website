@@ -4,13 +4,12 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>Tandoori House – Fired in clay, hard to resist</title>
+  <title data-key="site.title">Tandoori House – Fired in clay, hard to resist</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Marcellus&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="cart.css">
-
 </head>
 
 <body>
@@ -21,7 +20,7 @@
         <path d="M14 1c1 6 9 9 9 19a9 9 0 0 1-18 0c0-4 2-6 4-8 0 3 1 4 3 5-1-6 0-11 2-16z" fill="#D9A93A" />
         <path d="M14 33a5 5 0 0 1-5-5c0-3 3-4 4-7 2 2 6 4 6 7a5 5 0 0 1-5 5z" fill="#8a5a0b" />
       </svg>
-      <span>Tandoori House<small>CLAY OVEN GRILL</small></span>
+      <span><span data-key="brand.name">Tandoori House</span><small data-key="brand.tagline">CLAY OVEN GRILL</small></span>
     </a>
     <nav class="main" aria-label="Main">
       <a href="#home" class="active">Home</a>
@@ -31,7 +30,7 @@
       <a href="contact.html">Contact</a>
     </nav>
     <div class="hdr-r">
-      <a href="tel:+923001234567" class="ic" aria-label="Call us" title="Call us"><svg viewBox="0 0 24 24"
+      <a href="tel:+923001234567" class="ic" aria-label="Call us" title="Call us" data-key="contact.phone"><svg viewBox="0 0 24 24"
           aria-hidden="true">
           <path
             d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z" />
@@ -41,6 +40,7 @@
           <circle cx="20" cy="21" r="1" />
           <path d="M1 1h4l2.7 13.4a2 2 0 0 0 2 1.6h9.7a2 2 0 0 0 2-1.6L23 6H6" />
         </svg><em id="cartCount">0</em></a>
+      <button id="admin-login-btn" type="button" class="btn line admin-login-trigger">Admin Sign In</button>
       <button class="burger" id="open" aria-label="Open menu" aria-expanded="false"
         aria-controls="side"><span></span><span></span><span></span></button>
     </div>
@@ -56,7 +56,7 @@
       <li><a href="reservation.html">Reservation</a></li>
       <li><a href="contact.html">Contact</a></li>
     </ul>
-    <p><b>Open daily</b> 12 pm – 12 am<br>Call to book: 0300 123 4567</p>
+    <p><b data-key="side.hoursLabel">Open daily</b> <span data-key="side.hours">12 pm – 12 am</span><br><span data-key="side.callLabel">Call to book:</span> <span data-key="contact.phone">0300 123 4567</span></p>
   </aside>
 
   <div class="cart-pop" id="cartPop" role="dialog" aria-label="Your cart" aria-hidden="true">
@@ -86,25 +86,26 @@
 
   <main>
     <section class="hero" id="home">
-      <img class="bgv" src="images/food-hero3.jpg" alt="" aria-hidden="true">
+      <img class="bgv" data-img-key="hero.bg" src="images/food-hero3.jpg" alt="" aria-hidden="true">
       <div class="hero-in">
-        <span class="tag">Traditional Tandoori · Fired Fresh Daily</span>
-        <h1>Charred, smoky, dripping with flavour. Hungry yet?</h1>
-        <p class="lead">A family-friendly tandoori restaurant serving juicy kebabs, smoky tikka and fresh naan from a
-          <b>traditional clay oven.</b>
-        </p>
+        <span class="tag" data-key="hero.tag">Traditional Tandoori · Fired Fresh Daily</span>
+        <h1 data-key="hero.title">Charred, smoky, dripping with flavour. Hungry yet?</h1>
+        <p class="lead" data-key="hero.lead">A family-friendly tandoori restaurant serving juicy kebabs, smoky tikka and fresh naan from a traditional clay oven.</p>
         <div class="cta">
-          <a href="menu.html#categories" class="btn solid">View menu</a>
-          <a href="menu.html#categories" class="btn line">Order now</a>
+          <a href="menu.html#categories" class="btn solid" data-key="hero.cta1">View menu</a>
+          <a href="menu.html#categories" class="btn line" data-key="hero.cta2">Order now</a>
         </div>
         <div class="info">
-          <span><b>Open daily</b> 12 pm – 12 am</span>
-          <span><b>Call</b> 0300 123 4567</span>
-          <span><b>Dine in</b> · Takeaway · Delivery</span>
+          <span><b data-key="hero.openLabel">Open daily</b> <span data-key="hero.openTime">12 pm – 12 am</span></span>
+          <span><b data-key="hero.callLabel">Call</b> <span data-key="contact.phone">0300 123 4567</span></span>
+          <span data-key="hero.service">Dine in · Takeaway · Delivery</span>
         </div>
       </div>
 
-      <div class="perks"><span>Real clay-oven flavour</span><span>Fresh every day</span><span>A warm welcome</span>
+      <div class="perks">
+        <span data-key="perk.1">Real clay-oven flavour</span>
+        <span data-key="perk.2">Fresh every day</span>
+        <span data-key="perk.3">A warm welcome</span>
       </div>
 
       <a href="#menu" class="spin" aria-label="View menu">
@@ -131,10 +132,9 @@
       </div>
     </div>
 
-
     <section class="specials" id="specials">
-      <div class="sp-head"><small>CHEF'S SELECTION</small>
-        <h2>Discover Our Specialties</h2>
+      <div class="sp-head"><small data-key="specials.kicker">CHEF'S SELECTION</small>
+        <h2 data-key="specials.title">Discover Our Specialties</h2>
       </div>
       <div class="feature" id="feature">
         <div class="feature-left">
@@ -152,82 +152,78 @@
             </div>
           </div>
           <div class="plate-wrap">
-            <div class="plate" id="plate"></div>
+            <div class="plate" id="plate" data-img-key="specials.plate"></div>
           </div>
         </div>
         <div class="feature-right">
-          <small class="more">More specialties</small>
+          <small class="more" data-key="specials.more">More specialties</small>
           <div class="sp-list" id="list"></div>
         </div>
       </div>
+
       <!-- Mobile dish preview modal -->
-    <div class="sp-modal" id="spModal" role="dialog" aria-modal="true" aria-labelledby="spModalName" aria-hidden="true">
-      <div class="sp-modal-backdrop" id="spModalBackdrop"></div>
-      <div class="sp-modal-card">
-        <button class="sp-modal-close" id="spModalClose" type="button" aria-label="Close preview">&times;</button>
-        <div class="sp-modal-pic" id="spModalPic"></div>
-        <h3 class="sp-modal-name" id="spModalName"></h3>
-        <p class="sp-modal-desc" id="spModalDesc"></p>
-        <div class="chips sp-modal-chips" id="spModalChips"></div>
-        <div class="sp-modal-foot">
-          <span class="sp-modal-price" id="spModalPrice"></span>
-          <button class="btn solid" id="spModalAdd" type="button"><span class="lbl">Add to Cart</span><span class="btn-arrow" aria-hidden="true">+</span></button>
+      <div class="sp-modal" id="spModal" role="dialog" aria-modal="true" aria-labelledby="spModalName" aria-hidden="true">
+        <div class="sp-modal-backdrop" id="spModalBackdrop"></div>
+        <div class="sp-modal-card">
+          <button class="sp-modal-close" id="spModalClose" type="button" aria-label="Close preview">&times;</button>
+          <div class="sp-modal-pic" id="spModalPic"></div>
+          <h3 class="sp-modal-name" id="spModalName"></h3>
+          <p class="sp-modal-desc" id="spModalDesc"></p>
+          <div class="chips sp-modal-chips" id="spModalChips"></div>
+          <div class="sp-modal-foot">
+            <span class="sp-modal-price" id="spModalPrice"></span>
+            <button class="btn solid" id="spModalAdd" type="button"><span class="lbl">Add to Cart</span><span class="btn-arrow" aria-hidden="true">+</span></button>
+          </div>
         </div>
       </div>
-    </div>
     </section>
 
-<section class="menugrid" id="menu-list">
-      <small>TASTE OF TANDOORI</small>
-      <h2>From our menu</h2>
+    <section class="menugrid" id="menu-list">
+      <small data-key="menugrid.kicker">TASTE OF TANDOORI</small>
+      <h2 data-key="menugrid.title">From our menu</h2>
       <div class="rule"></div>
       <div class="mg-cats" id="mgCats" role="tablist" aria-label="Menu categories"></div>
       <div class="mg" id="mg"></div>
+      <div class="mg" id="menu-items-container"></div>
       <div class="mg-cta">
-        <a href="menu.html" class="btn solid">Explore Full Menu</a>
+        <a href="menu.html" class="btn solid" data-key="menugrid.cta">Explore Full Menu</a>
       </div>
     </section>
 
-    
     <section class="about" id="about">
       <div class="hist">
-        <small>OUR STORY</small>
-        <h2>Fired in clay, handed down with love</h2>
+        <small data-key="about.kicker">OUR STORY</small>
+        <h2 data-key="about.title">Fired in clay, handed down with love</h2>
         <div class="rule"></div>
-        <p>Our story began in a small family kitchen, where the clay oven was the heart of every gathering. Recipes were
-          passed down by hand, and every spice blend was ground fresh and tasted until it felt right.</p>
-        <p>What started as meals shared with neighbours grew into Tandoori House: a place where the fire is still lit
-          every day, the naan is still slapped onto the tandoor wall by hand, and every guest is treated like family.
-        </p>
-        <p>Today we cook the same way our elders did, with patience, live fire and honest ingredients, so every bite
-          tastes like home.</p>
-        <div class="sign">The Tandoori House family</div>
-        <a href="reservation.html" class="btn line">Reserve a table</a>
+        <p data-key="about.p1">Our story began in a small family kitchen, where the clay oven was the heart of every gathering. Recipes were passed down by hand, and every spice blend was ground fresh and tasted until it felt right.</p>
+        <p data-key="about.p2">What started as meals shared with neighbours grew into Tandoori House: a place where the fire is still lit every day, the naan is still slapped onto the tandoor wall by hand, and every guest is treated like family.</p>
+        <p data-key="about.p3">Today we cook the same way our elders did, with patience, live fire and honest ingredients, so every bite tastes like home.</p>
+        <div class="sign" data-key="about.sign">The Tandoori House family</div>
+        <a href="reservation.html" class="btn line" data-key="about.cta">Reserve a table</a>
       </div>
       <figure class="about-photo" style="margin:0">
-        <div class="pic"><img src="images/head chef.jpg" alt="Our head chef at the clay oven" onerror="this.remove()">
+        <div class="pic"><img data-img-key="about.photo" src="images/head chef.jpg" alt="Our head chef at the clay oven" onerror="this.remove()">
         </div>
-        <figcaption>Our head chef</figcaption>
+        <figcaption data-key="about.caption">Our head chef</figcaption>
       </figure>
     </section>
 
     <section class="c-band">
       <div class="c-card">
-        <div><b>Address</b><span>Gulberg, Lahore, Punjab</span></div>
-        <div><b>Phone</b><a href="tel:+923001234567">0300 123 4567</a></div>
-        <div><b>Email</b><a href="mailto:hello@tandoorihouse.com">hello@tandoorihouse.com</a></div>
-        <div><b>Opening hours</b><span>Every day, 12 pm &ndash; 12 am</span></div>
+        <div><b>Address</b><span data-key="contact.address">Gulberg, Lahore, Punjab</span></div>
+        <div><b>Phone</b><a href="tel:+923001234567" data-key="contact.phone">0300 123 4567</a></div>
+        <div><b>Email</b><a href="mailto:hello@tandoorihouse.com" data-key="contact.email">hello@tandoorihouse.com</a></div>
+        <div><b>Opening hours</b><span data-key="contact.hours">Every day, 12 pm &ndash; 12 am</span></div>
       </div>
     </section>
 
     <section class="contact" id="contact">
       <div class="c-info">
-        <small>CONTACT US</small>
-        <h2>Let&rsquo;s talk food</h2>
+        <small data-key="contact.kicker">CONTACT US</small>
+        <h2 data-key="contact.title">Let&rsquo;s talk food</h2>
         <div class="rule"></div>
-        <p>Have a question, want to book a table or plan a family gathering? Send us a message and we&rsquo;ll get back
-          to you soon.</p>
-        <div class="contact-photo"><img src="images/contact (2).jpeg" alt="A beautiful view of our restaurant"
+        <p data-key="contact.lead">Have a question, want to book a table or plan a family gathering? Send us a message and we&rsquo;ll get back to you soon.</p>
+        <div class="contact-photo"><img data-img-key="contact.photo" src="images/contact (2).jpeg" alt="A beautiful view of our restaurant"
             onerror="this.remove()"></div>
       </div>
       <form class="c-form" id="cform">
@@ -252,9 +248,9 @@
             <path d="M14 1c1 6 9 9 9 19a9 9 0 0 1-18 0c0-4 2-6 4-8 0 3 1 4 3 5-1-6 0-11 2-16z" fill="#D9A93A" />
             <path d="M14 33a5 5 0 0 1-5-5c0-3 3-4 4-7 2 2 6 4 6 7a5 5 0 0 1-5 5z" fill="#8a5a0b" />
           </svg>
-          <span>Tandoori House<small>CLAY OVEN GRILL</small></span>
+          <span><span data-key="brand.name">Tandoori House</span><small data-key="brand.tagline">CLAY OVEN GRILL</small></span>
         </a>
-        <p>Juicy kebabs, smoky tikka and fresh naan from our traditional clay oven, served with a warm welcome.</p>
+        <p data-key="footer.about">Juicy kebabs, smoky tikka and fresh naan from our traditional clay oven, served with a warm welcome.</p>
         <div class="social"><a href="#">Facebook</a><a href="#">Instagram</a><a href="#">TikTok</a></div>
       </div>
       <div>
@@ -269,25 +265,64 @@
       <div>
         <h4>Visit us</h4>
         <ul>
-          <li><b>Address</b><br>Gulberg, Lahore, Punjab</li>
-          <li><b>Phone</b><br><a href="tel:+923001234567">0300 123 4567</a></li>
-          <li><b>Email</b><br><a href="mailto:hello@tandoorihouse.com">hello@tandoorihouse.com</a></li>
+          <li><b>Address</b><br><span data-key="contact.address">Gulberg, Lahore, Punjab</span></li>
+          <li><b>Phone</b><br><a href="tel:+923001234567" data-key="contact.phone">0300 123 4567</a></li>
+          <li><b>Email</b><br><a href="mailto:hello@tandoorihouse.com" data-key="contact.email">hello@tandoorihouse.com</a></li>
         </ul>
       </div>
       <div>
         <h4>Opening hours</h4>
         <ul>
-          <li><b>Every day</b><br>12 pm – 12 am</li>
-          <li>Dine in · Takeaway · Delivery</li>
+          <li><b data-key="footer.days">Every day</b><br><span data-key="contact.hours">12 pm – 12 am</span></li>
+          <li data-key="hero.service">Dine in · Takeaway · Delivery</li>
         </ul>
       </div>
     </div>
-    <div class="copy"><span>&copy; 2026 Tandoori House. All rights reserved.</span><span>Fired in clay, made with
-        love.</span></div>
+    <div class="copy"><span data-key="footer.copy">&copy; 2026 Tandoori House. All rights reserved.</span><span data-key="footer.tag">Fired in clay, made with love.</span></div>
   </footer>
+
+  <dialog id="admin-login-dialog">
+    <form id="admin-login-form" method="dialog">
+      <h3>Admin Sign In</h3>
+      <label>Email <input type="email" name="email" required /></label>
+      <label>Password <input type="password" name="password" required /></label>
+      <menu>
+        <button type="button" id="cancel-login">Cancel</button>
+        <button type="submit" class="btn">Sign In</button>
+      </menu>
+      <p id="login-error" role="alert"></p>
+    </form>
+  </dialog>
+
+  <aside id="admin-dashboard" hidden aria-label="Admin Dashboard">
+    <div class="admin-head">
+      <h2>Admin Dashboard</h2>
+      <button id="admin-logout-btn" type="button">Sign Out</button>
+    </div>
+
+    <section>
+      <h3>Edit Text &amp; Hero/Section Images</h3>
+      <div id="text-editors"></div>
+    </section>
+
+    <section>
+      <h3>Add New Dish</h3>
+      <form id="add-dish-form">
+        <label>Dish Name <input name="name" required /></label>
+        <label>Category <input name="category" placeholder="Tandoori / Mains / Specials" required /></label>
+        <label>Price <input name="price" placeholder="Rs 1,200" required /></label>
+        <label>Spice (1–4) <input type="number" name="spice" min="1" max="4" value="2" /></label>
+        <label>Image URL <input type="url" name="image" placeholder="https://..." /></label>
+        <label>Description <textarea name="description" required></textarea></label>
+        <label><input type="checkbox" name="special" /> Chef's Special</label>
+        <button type="submit" class="btn">Add Dish</button>
+      </form>
+    </section>
+  </aside>
+
   <script src="cart.js"></script>
   <script src="home.js"></script>
-
+  <script src="admin.js" defer></script>
 </body>
 
 </html>

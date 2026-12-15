@@ -973,13 +973,13 @@ h1 {
 .menugrid small {
   font-size: .78rem;
   letter-spacing: .3em;
-  color: var(--maroon);
+  color: var(--yellow);
 }
 
 .menugrid h2 {
   margin: 12px 0 8px;
   font-size: clamp(1.8rem, 3.6vw, 2.8rem);
-  color: var(--maroon);
+  color: var(--yellow);
 }
 
 .menugrid .rule {
@@ -1887,4 +1887,52 @@ footer {
   .specials .sp-cta {
     display: none;
   }
+}
+
+
+/* admin.css */
+#admin-dashboard {
+  position: fixed;
+  top: 84px;
+  right: 20px;
+  z-index: 90;
+  width: min(420px, calc(100vw - 32px));
+  max-height: calc(100vh - 104px);
+  overflow-y: auto;
+  padding: 20px;
+  border-radius: 18px;
+  border: 2px solid var(--maroon, #6b1426);
+  background: var(--card, #fff5dc);
+  color: var(--ink, #3b0d18);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, .35);
+}
+
+#admin-dashboard[hidden] {
+  display: none;
+}
+
+.admin-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 16px;
+}
+
+.admin-field,
+#add-dish-form label {
+  display: grid;
+  gap: 6px;
+  margin-bottom: 12px;
+  font-size: .9rem;
+}
+
+#admin-dashboard input,
+#admin-dashboard textarea {
+  width: 100%;
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 1px solid rgba(107, 20, 38, .35);
+  background: #fff;
+  color: var(--ink, #3b0d18);
+  font: inherit;
 }
