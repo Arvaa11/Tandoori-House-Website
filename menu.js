@@ -70,7 +70,7 @@
 
     { n: 'Tandoori Chicken', p: 1400, c: 'grill', img: 'images/tandoori chicken.jpg', sp: 'Hot', d: 'Classic chicken leg, marinated overnight and roasted in clay.' },
 
-    { n: 'Fish Tikka', p: 1200, c: 'grill', img: 'images/fish tikka.jpg', sp: 'Mild', s: 1, d: 'Fresh fish in ajwain and lemon, grilled soft and flaky.' },
+    { n: 'Fish Tikka', p: 1200, c: 'grill', img: 'images/fish takka1.jpg', sp: 'Mild', s: 1, d: 'Fresh fish in ajwain and lemon, grilled soft and flaky.' },
 
     { n: 'Reshmi Kebab', p: 880, c: 'grill', img: 'images/rishmi kebab.jpg', sp: 'Mild', d: 'Silky minced chicken kebab with cream, cashew and gentle spice.' },
 

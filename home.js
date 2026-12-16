@@ -56,7 +56,7 @@
     { n: 'Chicken Tikka', img: 'images/Chicken Tikka1.png', p: 'Rs 750', s: 'Medium', v: 'Serves 1–2', d: 'Chicken marinated overnight in yogurt and spices, then fired in the clay oven until lightly charred and juicy.' },
     { n: 'Seekh Kebab', img: 'images/seekh kebab.jpg', p: 'Rs 850', s: 'Hot', v: 'Serves 2', d: 'Hand-minced meat with fresh herbs and green chilli, skewered and grilled over live coals.' },
     { n: 'Lamb Chops', img: 'images/lamb chops1.jpg', p: 'Rs 1,650', s: 'Medium', v: 'Serves 2', d: 'Tender chops rubbed with ginger, garlic and warm spices, slow-cooked in the tandoor for a smoky crust.' },
-    { n: 'Fish Tikka', img: 'images/fish tikka.jpg', p: 'Rs 1,200', s: 'Mild', v: 'Serves 1–2', d: 'Fresh fish in a light ajwain and lemon marinade, grilled quickly so it stays soft and flaky.' },
+    { n: 'Fish Tikka', img: 'images/fish takka1.jpg', p: 'Rs 1,200', s: 'Mild', v: 'Serves 1–2', d: 'Fresh fish in a light ajwain and lemon marinade, grilled quickly so it stays soft and flaky.' },
     { n: 'Garlic Naan', img: 'images/garlic naan1.jpg', p: 'Rs 180', s: 'Mild', v: 'Serves 1', d: 'Soft naan baked on the tandoor wall and brushed with garlic butter and fresh coriander.' }
   ];
   var cur = 0, feature = document.getElementById('feature'), list = document.getElementById('list'), addMain = document.getElementById('addMain');
@@ -153,7 +153,7 @@
     { n: 'Malai Boti', p: 900, c: 'Tandoor & Kebabs', img: 'images/mallai boti.jpg' },
     { n: 'Lamb Chops', p: 1650, c: 'Tandoor & Kebabs', img: 'images/lamb chops.jpg' },
     { n: 'Tandoori Chicken', p: 1400, c: 'Tandoor & Kebabs', img: 'images/tandoori chicken.jpg' },
-    { n: 'Fish Tikka', p: 1200, c: 'Tandoor & Kebabs', img: 'images/fish tikka.jpg' },
+    { n: 'Fish Tikka', p: 1200, c: 'Tandoor & Kebabs', img: 'images/fish takka1.jpg' },
     { n: 'Reshmi Kebab', p: 880, c: 'Tandoor & Kebabs', img: 'images/rishmi kebab.jpg' },
     { n: 'Chicken Afghani', p: 950, c: 'Tandoor & Kebabs', img: 'images/chicken afgani.jpg' },
     { n: 'Hariyali Tikka', p: 800, c: 'Tandoor & Kebabs', img: 'images/Hariyali Tikka.jpg' },
