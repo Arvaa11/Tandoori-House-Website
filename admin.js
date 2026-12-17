@@ -219,7 +219,12 @@ function resolveMediaUrl(url) {
   if (clean.startsWith("http://") || clean.startsWith("https://") || clean.startsWith("data:")) {
     return clean;
   }
-  return `${API_BASE}${clean.startsWith("/") ? "" : "/"}${clean}`;
+  // Only files uploaded through the admin panel live on the backend server.
+  // Website pictures (images/...) are served by the website itself.
+  if (clean.startsWith("/uploads/") || clean.startsWith("uploads/")) {
+    return `${API_BASE}${clean.startsWith("/") ? "" : "/"}${clean}`;
+  }
+  return clean.startsWith("/") ? clean : `/${clean}`;
 }
 
 function escapeHtml(str) {
