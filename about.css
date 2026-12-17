@@ -70,6 +70,7 @@
 
 .env-grid figure {
   position: relative;
+  min-width: 0;
   margin: 0;
   overflow: hidden;
   border: 1px solid rgba(217, 178, 76, .5);
@@ -128,6 +129,7 @@
 .val {
   counter-increment: v;
   position: relative;
+  min-width: 0;
   overflow: hidden;
   min-height: auto;
   padding: 24px 18px 22px;
@@ -237,7 +239,8 @@
   .vals {
     grid-template-columns: 1fr;
   }
-}0
+}
+
 .pledge {
   margin: 48px 0 0;
   text-align: center;
@@ -260,7 +263,7 @@
 /* ===== Reviews around a centre photo ===== */
 .wall {
   display: grid;
-  grid-template-columns: 1fr minmax(300px, 400px) 1fr;
+  grid-template-columns: minmax(0, 1fr) minmax(260px, 400px) minmax(0, 1fr);
   gap: clamp(30px, 5vw, 64px);
   align-items: center;
 }
@@ -269,10 +272,12 @@
   display: flex;
   flex-direction: column;
   gap: 30px;
+  min-width: 0;
 }
 
 .rcard {
   position: relative;
+  min-width: 0;
   margin: 0;
   padding: 26px 24px 22px;
   color: var(--ink);
@@ -301,6 +306,7 @@
   font-style: italic;
   line-height: 1.75;
   color: #3b0d18;
+  overflow-wrap: anywhere;
 }
 
 .rcard .who {
@@ -393,6 +399,7 @@
   position: absolute;
   left: 50%;
   bottom: -20px;
+  max-width: calc(100% + 24px);
   transform: translateX(-50%);
   padding: 10px 24px;
   border-radius: 99px;
@@ -407,7 +414,7 @@
 /* ===== Leave a review ===== */
 .write-wrap {
   display: grid;
-  grid-template-columns: .85fr 1.15fr;
+  grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr);
   gap: clamp(36px, 6vw, 90px);
   align-items: center;
 }
@@ -449,6 +456,7 @@
   left: -14px;
   bottom: 28px;
   z-index: 2;
+  max-width: calc(100% - 8px);
   padding: 10px 20px;
   border-radius: 99px;
   background: var(--maroon);
@@ -458,6 +466,7 @@
 }
 
 .write-card {
+  min-width: 0;
   padding: 42px 38px;
   border: 1px solid rgba(107, 20, 38, .18);
   border-radius: 28px;
@@ -500,6 +509,7 @@
 .stars-in {
   display: inline-flex;
   flex-direction: row-reverse;
+  flex-wrap: wrap;
   gap: 6px;
 }
 
@@ -544,6 +554,7 @@
 .fld {
   display: grid;
   gap: 6px;
+  min-width: 0;
   margin-bottom: 18px;
   font-size: .9rem;
   color: var(--gold-d);
@@ -552,6 +563,7 @@
 .fld input,
 .fld textarea {
   width: 100%;
+  min-width: 0;
   padding: 14px 16px;
   border: 1.5px solid rgba(107, 20, 38, .35);
   border-radius: 14px;
@@ -596,7 +608,7 @@
 /* ===== FAQ ===== */
 .faq-wrap {
   display: grid;
-  grid-template-columns: .8fr 1.2fr;
+  grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr);
   gap: clamp(32px, 6vw, 90px);
   align-items: start;
 }
@@ -743,7 +755,7 @@
 /* ===== Responsive ===== */
 @media (max-width:1000px) {
   .wall {
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
     gap: 26px;
   }
 
@@ -788,7 +800,7 @@
   }
 
   .env-grid {
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
     grid-template-rows: none;
     grid-auto-rows: 220px;
   }
@@ -827,6 +839,13 @@
   .write-card .btn {
     width: 100%;
   }
+
+  .hub-badge {
+    padding: 8px 16px;
+    font-size: .85rem;
+    white-space: normal;
+    text-align: center;
+  }
 }
 
 @media (max-width:560px) {
@@ -835,9 +854,18 @@
     grid-template-columns: 1fr;
   }
 
+  .env-grid {
+    grid-auto-rows: 200px;
+  }
+
   .env-grid .e1,
   .env-grid .e4 {
     grid-column: auto;
+  }
+
+  .env-grid figcaption {
+    padding: 36px 16px 14px;
+    font-size: 1.05rem;
   }
 
   .btn.big {
