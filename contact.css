@@ -152,8 +152,7 @@
     text-align: center
   }
 
-  .cway b,
-  .cway span:not(.ci) {
+  .cway b {
     font-size: .92rem;
     text-align: center;
     overflow-wrap: anywhere

@@ -77,7 +77,6 @@
 }
 
 .hero-stat {
-  min-width: 0;
   padding: 10px 16px;
   text-align: center;
   border-right: 1px solid rgba(246, 235, 208, .25);
@@ -314,7 +313,6 @@
 /* ===== Dish card: cream paper, thin gold border, photo on top ===== */
 .mi {
   position: relative;
-  min-width: 0;
   display: flex;
   flex-direction: column;
   border: 1px solid rgba(125, 84, 0, .45);
@@ -391,7 +389,6 @@
   font-size: 1.2rem;
   line-height: 1.2;
   color: var(--maroon, #6b1426);
-  overflow-wrap: anywhere;
 }
 
 .mi-body .pr {
@@ -413,7 +410,6 @@
 }
 
 .mi-spice i {
-  flex: none;
   width: 9px;
   height: 9px;
   border-radius: 50% 50% 50% 0;
@@ -487,7 +483,6 @@
   top: 14px;
   left: 0;
   z-index: 3;
-  max-width: calc(100% - 12px);
   padding: 6px 16px 6px 14px;
   border-radius: 0 99px 99px 0;
   background: var(--mustard, #E1AD01);
@@ -527,7 +522,6 @@
   flex-direction: column;
   gap: 9px;
   width: min(270px, calc(100vw - 20px));
-  max-width: 100%;
   padding: 16px;
   border: 1.5px solid var(--maroon, #6b1426);
   border-radius: 16px;
@@ -636,21 +630,6 @@
     width: 42px;
     height: 42px;
     top: -21px;
-  }
-
-  .mi .mi-detail {
-    width: calc(100% - 16px);
-    padding: 12px;
-    font-size: .85rem;
-  }
-
-  .mi-detail h4 {
-    font-size: 1.02rem;
-  }
-
-  .mi-detail p {
-    font-size: .8rem;
-    line-height: 1.4;
   }
 }
 
