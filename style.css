@@ -393,6 +393,33 @@ nav.main a.active {
   padding-left: 14px;
 }
 
+/* Admin sign-in link inside the side menu */
+.side li.side-admin {
+  margin-top: 22px;
+  padding-top: 22px;
+  border-top: 1px solid rgba(217, 178, 76, .25);
+}
+
+.side li.side-admin button {
+  font: inherit;
+  font-size: 1rem;
+  font-weight: 600;
+  letter-spacing: .02em;
+  padding: 10px 24px;
+  border-radius: 999px;
+  border: 1px solid rgba(217, 178, 76, .7);
+  background: transparent;
+  color: #f6dc96;
+  cursor: pointer;
+  transition: background .2s, color .2s;
+}
+
+.side li.side-admin button:hover,
+.side li.side-admin button:focus-visible {
+  background: var(--yellow);
+  color: #1a1204;
+}
+
 .side p {
   margin: 0;
   font-size: .95rem;

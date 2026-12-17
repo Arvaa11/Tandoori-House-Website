@@ -262,6 +262,9 @@ function showBannerMsg(msg, isError = false) {
 }
 
 function positionAdminSignInButton() {
+  // The Admin Sign In button now lives in the side menu (see each page's <aside class="side">),
+  // so it is no longer moved into the header.
+  return;
   const btn = document.getElementById("admin-login-btn");
   const hdrRight = document.querySelector("header .hdr-r");
   if (!btn || !hdrRight) return;
@@ -1740,6 +1743,8 @@ function syncEditableMode() {
 if (loginBtn && loginDialog) {
   loginBtn.addEventListener("click", () => {
     if (loginError) loginError.textContent = "";
+    const closeNav = document.getElementById("close");
+    if (closeNav) closeNav.click(); // close the side menu first
     loginDialog.showModal();
   });
 }
