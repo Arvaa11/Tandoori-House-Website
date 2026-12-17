@@ -60,7 +60,7 @@
 
   var M = [
 
-    { n: 'Chicken Tikka', p: 750, c: 'grill', img: 'images/chicken tikka.jpg', sp: 'Medium', s: 1, d: 'Yogurt-marinated chicken, charred in the tandoor until smoky and juicy.' },
+    { n: 'Chicken Tikka', p: 750, c: 'grill', img: 'images/Chicken Tikka.jpg', sp: 'Medium', s: 1, d: 'Yogurt-marinated chicken, charred in the tandoor until smoky and juicy.' },
 
     { n: 'Seekh Kebab', p: 850, c: 'grill', img: 'images/seekh kebab.jpg', sp: 'Hot', s: 1, d: 'Hand-minced meat with fresh herbs, skewered and grilled over live coals.' },
 
@@ -80,7 +80,7 @@
 
     { n: 'Achari Chicken Tikka', p: 820, c: 'grill', img: 'images/Achari Chicken Tikka.jpg', sp: 'Hot', d: 'Tangy pickle-spiced chicken with a bold, zesty bite.' },
 
-    { n: 'Bihari Kebab', p: 1100, c: 'grill', img: 'images/bihari Kebab.jpg', sp: 'Medium', d: 'Thin slices of beef marinated in raw papaya and smoky spices.' },
+    { n: 'Bihari Kebab', p: 1100, c: 'grill', img: 'images/bihari kebab.jpg', sp: 'Medium', d: 'Thin slices of beef marinated in raw papaya and smoky spices.' },
 
     { n: 'Beef Seekh Kebab', p: 900, c: 'grill', img: 'images/Beef Seekh Kebab.jpg', sp: 'Hot', d: 'Juicy spiced beef mince grilled on skewers until lightly charred.' },
 
@@ -132,9 +132,9 @@
 
     { n: 'Mutton Rogan Josh', p: 1900, c: 'curry', img: 'images/Mutton Rogan Josh.jpg', sp: 'Hot', d: 'Tender mutton in a deep red, aromatic spice gravy.' },
 
-    { n: 'Nihari', p: 1400, c: 'curry', img: 'images/nihari.jpg', sp: 'Hot', d: 'Overnight slow-cooked beef stew, rich, silky and deeply spiced.' },
+    { n: 'Nihari', p: 1400, c: 'curry', img: 'images/Nihari.jpg', sp: 'Hot', d: 'Overnight slow-cooked beef stew, rich, silky and deeply spiced.' },
 
-    { n: 'Haleem', p: 650, c: 'curry', img: 'images/haleem.jpg', sp: 'Medium', d: 'Slow-cooked wheat, lentils and tender meat, topped with ginger and lemon.' },
+    { n: 'Haleem', p: 650, c: 'curry', img: 'images/Haleem.jpg', sp: 'Medium', d: 'Slow-cooked wheat, lentils and tender meat, topped with ginger and lemon.' },
 
     { n: 'Chana Masala', p: 500, c: 'curry', img: 'images/Chana Masala.jpg', sp: 'Medium', d: 'Hearty chickpeas simmered in a tangy, spiced tomato masala.' },
 
@@ -144,17 +144,17 @@
 
     { n: 'Chicken Pulao', p: 600, c: 'rice', img: 'images/Chicken Pulao.jpg', sp: 'Mild', d: 'Gently spiced rice cooked in rich chicken broth.' },
 
-    { n: 'Raita', p: 100, c: 'sides', img: 'images/raita.jpg', sp: '', d: 'Cool, whisked yogurt with cucumber, mint and roasted cumin.' },
+    { n: 'Raita', p: 100, c: 'sides', img: 'images/Raita.jpg', sp: '', d: 'Cool, whisked yogurt with cucumber, mint and roasted cumin.' },
 
     { n: 'Green Salad', p: 150, c: 'sides', img: 'images/Green Salad.jpg', sp: '', d: 'Crisp cucumber, onion and tomato with lemon, fresh and zesty.' },
 
     { n: 'Mint Chutney', p: 60, c: 'sides', img: 'images/Mint Chutney.jpg', sp: 'Medium', d: 'Fresh mint and green chilli dip, perfect with every kebab.' },
 
-    { n: 'Kheer', p: 300, c: 'sweet', img: 'images/kheer.jpg', sp: '', d: 'Creamy rice pudding slow-cooked with milk, cardamom and nuts.' },
+    { n: 'Kheer', p: 300, c: 'sweet', img: 'images/Kheer.jpg', sp: '', d: 'Creamy rice pudding slow-cooked with milk, cardamom and nuts.' },
 
     { n: 'Gulab Jamun', p: 250, c: 'sweet', img: 'images/Gulab Jamun.jpg', sp: '', d: 'Soft milk dumplings soaked in warm, fragrant sugar syrup.' },
 
-    { n: 'Kulfi', p: 280, c: 'sweet', img: 'images/kulfi.jpg', sp: '', d: 'Traditional frozen milk dessert with cardamom and pistachio.' },
+    { n: 'Kulfi', p: 280, c: 'sweet', img: 'images/Kulfi.jpg', sp: '', d: 'Traditional frozen milk dessert with cardamom and pistachio.' },
 
     { n: 'Sweet Lassi', p: 250, c: 'sweet', img: 'images/Sweet Lassi.jpg', sp: '', d: 'Chilled, creamy yogurt drink, sweet and refreshing.' },
 

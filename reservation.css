@@ -1,7 +1,7 @@
 /* Reservation page only. Nav, buttons, cart card and footer come from style.css, pages.css and cart.css */
 
 /* ===== One picture behind the hero AND the form (same style as the other pages) =====
-   Put your photo at images/reservation-hero.jpg. It stays still while the page scrolls over it. */
+   Put your photo at images/reservation-hero.jpeg. It stays still while the page scrolls over it. */
 .rs-wrap {
   position: relative;
   isolation: isolate;

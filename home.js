@@ -148,7 +148,7 @@
 
   /* Menu categories & horizontal scroll row */
   var M = [
-    { n: 'Chicken Tikka', p: 750, c: 'Tandoor & Kebabs', img: 'images/chicken tikka.jpg' },
+    { n: 'Chicken Tikka', p: 750, c: 'Tandoor & Kebabs', img: 'images/Chicken Tikka.jpg' },
     { n: 'Seekh Kebab', p: 850, c: 'Tandoor & Kebabs', img: 'images/seekh kebab.jpg' },
     { n: 'Malai Boti', p: 900, c: 'Tandoor & Kebabs', img: 'images/mallai boti.jpg' },
     { n: 'Lamb Chops', p: 1650, c: 'Tandoor & Kebabs', img: 'images/lamb chops.jpg' },
@@ -158,7 +158,7 @@
     { n: 'Chicken Afghani', p: 950, c: 'Tandoor & Kebabs', img: 'images/chicken afgani.jpg' },
     { n: 'Hariyali Tikka', p: 800, c: 'Tandoor & Kebabs', img: 'images/Hariyali Tikka.jpg' },
     { n: 'Achari Chicken Tikka', p: 820, c: 'Tandoor & Kebabs', img: 'images/Achari Chicken Tikka.jpg' },
-    { n: 'Bihari Kebab', p: 1100, c: 'Tandoor & Kebabs', img: 'images/bihari Kebab.jpg' },
+    { n: 'Bihari Kebab', p: 1100, c: 'Tandoor & Kebabs', img: 'images/bihari kebab.jpg' },
     { n: 'Beef Seekh Kebab', p: 900, c: 'Tandoor & Kebabs', img: 'images/Beef Seekh Kebab.jpg' },
     { n: 'Mutton Boti', p: 1300, c: 'Tandoor & Kebabs', img: 'images/Mutton Boti.jpg' },
     { n: 'Paneer Tikka', p: 700, c: 'Tandoor & Kebabs', img: 'images/Paneer Tikka.jpg' },
@@ -184,18 +184,18 @@
     { n: 'Palak Paneer', p: 750, c: 'Curries & Handi', img: 'images/Palak Paneer.jpg' },
     { n: 'Chicken Korma', p: 1150, c: 'Curries & Handi', img: 'images/Chicken Korma.jpg' },
     { n: 'Mutton Rogan Josh', p: 1900, c: 'Curries & Handi', img: 'images/Mutton Rogan Josh.jpg' },
-    { n: 'Nihari', p: 1400, c: 'Curries & Handi', img: 'images/nihari.jpg' },
-    { n: 'Haleem', p: 650, c: 'Curries & Handi', img: 'images/haleem.jpg' },
+    { n: 'Nihari', p: 1400, c: 'Curries & Handi', img: 'images/Nihari.jpg' },
+    { n: 'Haleem', p: 650, c: 'Curries & Handi', img: 'images/Haleem.jpg' },
     { n: 'Chana Masala', p: 500, c: 'Curries & Handi', img: 'images/Chana Masala.jpg' },
     { n: 'Chicken Biryani', p: 650, c: 'Rice', img: 'images/Chicken Biryani.jpg' },
     { n: 'Mutton Biryani', p: 950, c: 'Rice', img: 'images/Mutton Biryani.jpg' },
     { n: 'Chicken Pulao', p: 600, c: 'Rice', img: 'images/Chicken Pulao.jpg' },
-    { n: 'Raita', p: 100, c: 'Sides, Sweets & Drinks', img: 'images/raita.jpg' },
+    { n: 'Raita', p: 100, c: 'Sides, Sweets & Drinks', img: 'images/Raita.jpg' },
     { n: 'Green Salad', p: 150, c: 'Sides, Sweets & Drinks', img: 'images/Green Salad.jpg' },
     { n: 'Mint Chutney', p: 60, c: 'Sides, Sweets & Drinks', img: 'images/Mint Chutney.jpg' },
-    { n: 'Kheer', p: 300, c: 'Sides, Sweets & Drinks', img: 'images/kheer.jpg' },
+    { n: 'Kheer', p: 300, c: 'Sides, Sweets & Drinks', img: 'images/Kheer.jpg' },
     { n: 'Gulab Jamun', p: 250, c: 'Sides, Sweets & Drinks', img: 'images/Gulab Jamun.jpg' },
-    { n: 'Kulfi', p: 280, c: 'Sides, Sweets & Drinks', img: 'images/kulfi.jpg' },
+    { n: 'Kulfi', p: 280, c: 'Sides, Sweets & Drinks', img: 'images/Kulfi.jpg' },
     { n: 'Sweet Lassi', p: 250, c: 'Sides, Sweets & Drinks', img: 'images/Sweet Lassi.jpg' },
     { n: 'Mint Margarita', p: 220, c: 'Sides, Sweets & Drinks', img: 'images/Mint Margarita.jpg' }
   ];
