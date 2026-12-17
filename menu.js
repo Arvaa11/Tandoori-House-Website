@@ -164,8 +164,22 @@
 
   /* ---------- Menu data helpers (menu can be changed by the admin) ---------- */
   var ALL = CATS[0];
+  /* Texts the admin can edit on the menu page. {shown} {total} {q} are filled in automatically. */
+  var TEXT_DEFAULTS = {
+    allTitle: ALL.t, allDesc: ALL.d,
+    results: 'Showing {shown} of {total} dishes',
+    resultsSearch: 'Showing {shown} of {total} dishes for \u201c{q}\u201d',
+    none: 'No dishes match your search. Try another word or category.',
+    placeholder: 'Search dishes, e.g. tikka, naan, biryani'
+  };
+  var TX = JSON.parse(JSON.stringify(TEXT_DEFAULTS));
+  function applyTexts(t) {
+    if (t && typeof t === 'object') Object.keys(TEXT_DEFAULTS).forEach(function (k) { if (typeof t[k] === 'string' && t[k].trim()) TX[k] = t[k]; });
+    ALL.t = TX.allTitle; ALL.d = TX.allDesc;
+  }
+  function fmt(tpl, shown, q) { return String(tpl).replace(/\{shown\}/g, shown).replace(/\{total\}/g, M.length).replace(/\{q\}/g, q || '') }
   M.forEach(function (m, i) { m.id = 'dish-' + (i + 1); });
-  var DEFAULT_MENU = JSON.stringify({ categories: CATS.slice(1), dishes: M });
+  var DEFAULT_MENU = JSON.stringify({ categories: CATS.slice(1), dishes: M, texts: TEXT_DEFAULTS });
   var IS_LOCAL = ['localhost', '127.0.0.1'].indexOf(location.hostname) > -1;
   function getAPI() { return IS_LOCAL ? 'http://localhost:4000' : (window.API_BASE_URL || ''); }
   function esc(v) { return String(v == null ? '' : v).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c] }) }
@@ -430,7 +444,8 @@ function spiceHTML(sp) {
 
     });
 
-    resEl.textContent = q ? 'Showing ' + n + ' of ' + M.length + ' dishes for “' + state.q.trim() + '”' : 'Showing ' + n + ' of ' + M.length + ' dishes';
+    resEl.textContent = q ? fmt(TX.resultsSearch, n, state.q.trim()) : fmt(TX.results, n);
+    none.textContent = TX.none; qEl.placeholder = TX.placeholder;
 
     none.hidden = n > 0; qClear.hidden = !state.q;
 
@@ -474,14 +489,15 @@ function spiceHTML(sp) {
   /* ---------- Menu start-up, live updates and admin hooks ---------- */
   var hooks = [];
   function fire() { hooks.forEach(function (fn) { try { fn() } catch (e) { } }) }
-  function setMenu(cats, dishes) {
+  function setMenu(cats, dishes, texts) {
+    applyTexts(texts);
     CATS = [ALL].concat(cats); M = dishes;
     buildCats(); buildGrid(); updateStats(); apply(false); fire();
   }
   function loadRemote() {
     var api = getAPI(); if (!api) return;
     fetch(api + '/api/menu', { credentials: 'include' }).then(function (r) { return r.ok ? r.json() : null }).then(function (j) {
-      if (j && j.menu && Array.isArray(j.menu.categories) && Array.isArray(j.menu.dishes)) setMenu(j.menu.categories, j.menu.dishes);
+      if (j && j.menu && Array.isArray(j.menu.categories) && Array.isArray(j.menu.dishes)) setMenu(j.menu.categories, j.menu.dishes, j.menu.texts);
     }).catch(function () { });
   }
   window.THMenu = {
@@ -489,10 +505,12 @@ function spiceHTML(sp) {
     getCats: function () { return JSON.parse(JSON.stringify(CATS.slice(1))) },
     getDishes: function () { return JSON.parse(JSON.stringify(M)) },
     defaults: function () { return JSON.parse(DEFAULT_MENU) },
+    getTexts: function () { return JSON.parse(JSON.stringify(TX)) },
     setMenu: setMenu,
     onRender: function (fn) { hooks.push(fn); try { fn() } catch (e) { } }
   };
 
+  qEl.value = '';   /* browsers can restore an old search after a refresh; always start with all dishes */
   buildCats(); buildGrid(); render();
   apply(true); fire();
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', loadRemote); else loadRemote();

@@ -20,13 +20,13 @@
     });
   }
 
-  function saveMenu(cats, dishes) {
+  function saveMenu(cats, dishes, texts) {
     return call('/api/menu', {
       method: 'PUT',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ categories: cats, dishes: dishes })
+      body: JSON.stringify({ categories: cats, dishes: dishes, texts: texts || T.getTexts() })
     }).then(function (j) {
-      T.setMenu(j.menu.categories, j.menu.dishes);
+      T.setMenu(j.menu.categories, j.menu.dishes, j.menu.texts);
     });
   }
 
@@ -65,7 +65,7 @@
     '.thm-btn.danger{background:#a11a1a;border-color:#a11a1a}' +
     '.thm-btn:disabled{opacity:.6;cursor:wait}' +
     '#thm-msg{font-size:14px}' +
-    '.thm-x{display:inline-block;margin-left:8px;width:20px;height:20px;line-height:18px;text-align:center;border-radius:50%;background:#a11a1a;color:#fff;font-size:15px;font-weight:700}' +
+    '.thm-pen,.thm-x{display:inline-block;margin-left:8px;width:20px;height:20px;line-height:18px;text-align:center;border-radius:50%;background:#a11a1a;color:#fff;font-size:15px;font-weight:700}.thm-pen{background:#b88a1b;font-size:12px}' +
     '.thm-tools{position:absolute;top:8px;right:8px;z-index:6;display:flex;gap:6px}' +
     '.thm-tools button{font:inherit;font-size:12px;font-weight:600;padding:4px 11px;border-radius:999px;border:none;cursor:pointer;color:#fff;background:#6d1a26;box-shadow:0 2px 8px rgba(0,0,0,.25)}' +
     '.thm-tools button[data-act="del"]{background:#a11a1a}' +
@@ -92,6 +92,7 @@
       '<b>Admin: menu tools</b>' +
       '<button type="button" class="thm-btn" data-a="dish">+ Add dish</button>' +
       '<button type="button" class="thm-btn" data-a="cat">+ Add category</button>' +
+      '<button type="button" class="thm-btn" data-a="texts">Edit menu texts</button>' +
       '<button type="button" class="thm-btn alt" data-a="reset">Reset to original menu</button>' +
       '<span id="thm-msg" role="status"></span>');
     catsEl.parentNode.insertBefore(bar, catsEl);
@@ -99,7 +100,8 @@
     bar.addEventListener('click', function (e) {
       var b = e.target.closest('button[data-a]'); if (!b) return;
       if (b.dataset.a === 'dish') openDish(null);
-      if (b.dataset.a === 'cat') openCat();
+      if (b.dataset.a === 'cat') openCat(null);
+      if (b.dataset.a === 'texts') openTexts();
       if (b.dataset.a === 'reset') resetMenu();
     });
     return bar;
@@ -113,7 +115,7 @@
 
   function decorate() {
     var catsEl = document.getElementById('cats'), grid = document.getElementById('mg');
-    if (catsEl) catsEl.querySelectorAll('.thm-x').forEach(function (x) { x.remove(); });
+    if (catsEl) catsEl.querySelectorAll('.thm-x,.thm-pen').forEach(function (x) { x.remove(); });
     if (grid) grid.querySelectorAll('.thm-tools').forEach(function (x) { x.remove(); });
     if (!isAdmin) return;
 
@@ -122,6 +124,9 @@
       if (!k || k === 'all') return;
       var x = el('span', { 'class': 'thm-x', title: 'Delete this category', role: 'button', 'aria-label': 'Delete category' }, '&times;');
       x.addEventListener('click', function (e) { e.stopPropagation(); e.preventDefault(); deleteCategory(k); });
+      var pen = el('span', { 'class': 'thm-pen', title: 'Edit this category', role: 'button', 'aria-label': 'Edit category' }, '&#9998;');
+      pen.addEventListener('click', function (e) { e.stopPropagation(); e.preventDefault(); openCat(k); });
+      btn.appendChild(pen);
       btn.appendChild(x);
     });
 
@@ -232,13 +237,13 @@
   function ensureCatDlg() {
     if (catDlg) return catDlg;
     catDlg = el('dialog', { 'class': 'thm', id: 'thm-cat-dlg' },
-      '<form id="thm-cat-form" novalidate><h3>Add category</h3>' +
+      '<form id="thm-cat-form" novalidate><h3 id="thm-cat-title">Add category</h3>' +
       '<label>Category name<input type="text" name="t" maxlength="60" placeholder="e.g. Soups" required></label>' +
       '<label>Short description (optional)<input type="text" name="d" maxlength="200"></label>' +
       '<label>Serves (optional)<input type="text" name="sv" maxlength="40" placeholder="e.g. Serves 1\u20132"></label>' +
       '<p class="err" role="alert"></p>' +
       '<div class="acts"><button type="button" class="thm-btn alt" data-x="cancel">Cancel</button>' +
-      '<button type="submit" class="thm-btn">Add category</button></div></form>');
+      '<button type="submit" class="thm-btn">Save category</button></div></form>');
     document.body.appendChild(catDlg);
     catDlg.querySelector('[data-x="cancel"]').addEventListener('click', function () { catDlg.close(); });
     catDlg.querySelector('form').addEventListener('submit', function (e) {
@@ -247,20 +252,68 @@
       var t = f.elements.t.value.trim();
       if (!t) { err.textContent = 'Please enter a category name.'; return; }
       var cats = T.getCats();
-      if (cats.some(function (c) { return c.t.toLowerCase() === t.toLowerCase(); })) { err.textContent = 'That category already exists.'; return; }
-      var k = slug(t), base = k, i = 2;
-      while (cats.some(function (c) { return c.k === k; }) || k === 'all') k = base + '-' + (i++);
-      cats.push({ k: k, t: t, d: f.elements.d.value.trim() || 'Fresh from our kitchen.', sv: f.elements.sv.value.trim() });
+      if (cats.some(function (c) { return c.k !== editingCat && c.t.toLowerCase() === t.toLowerCase(); })) { err.textContent = 'That category already exists.'; return; }
+      var desc = f.elements.d.value.trim() || 'Fresh from our kitchen.', sv = f.elements.sv.value.trim();
+      if (editingCat) {
+        cats = cats.map(function (c) { return c.k === editingCat ? { k: c.k, t: t, d: desc, sv: sv } : c; });
+      } else {
+        var k = slug(t), base = k, i = 2;
+        while (cats.some(function (c) { return c.k === k; }) || k === 'all') k = base + '-' + (i++);
+        cats.push({ k: k, t: t, d: desc, sv: sv });
+      }
       btn.disabled = true; err.textContent = '';
-      saveMenu(cats, T.getDishes()).then(function () { catDlg.close(); say('Category added.'); })
+      saveMenu(cats, T.getDishes()).then(function () { catDlg.close(); say(editingCat ? 'Category updated.' : 'Category added.'); })
         .catch(function (ex) { err.textContent = ex.message; }).then(function () { btn.disabled = false; });
     });
     return catDlg;
   }
 
-  function openCat() {
-    var dlg = ensureCatDlg();
-    dlg.querySelector('form').reset();
+  var editingCat = null;
+  function openCat(k) {
+    var dlg = ensureCatDlg(), f = dlg.querySelector('form');
+    editingCat = k || null;
+    f.reset();
+    dlg.querySelector('.err').textContent = '';
+    dlg.querySelector('#thm-cat-title').textContent = k ? 'Edit category' : 'Add category';
+    if (k) {
+      var c = T.getCats().filter(function (x) { return x.k === k; })[0];
+      if (c) { f.elements.t.value = c.t; f.elements.d.value = c.d || ''; f.elements.sv.value = c.sv || ''; }
+    }
+    dlg.showModal();
+  }
+
+  /* ---------- Menu texts (headings, "Showing X of Y dishes", search box...) ---------- */
+  var textDlg = null;
+  function ensureTextDlg() {
+    if (textDlg) return textDlg;
+    textDlg = el('dialog', { 'class': 'thm', id: 'thm-text-dlg' },
+      '<form id="thm-text-form" novalidate><h3>Edit menu texts</h3>' +
+      '<label>Title when "All dishes" is selected<input type="text" name="allTitle" maxlength="200"></label>' +
+      '<label>Description under that title<input type="text" name="allDesc" maxlength="200"></label>' +
+      '<label>Count line<input type="text" name="results" maxlength="200"></label>' +
+      '<label>Count line while searching<input type="text" name="resultsSearch" maxlength="200"></label>' +
+      '<label>Message when nothing matches<input type="text" name="none" maxlength="200"></label>' +
+      '<label>Search box hint<input type="text" name="placeholder" maxlength="200"></label>' +
+      '<p style="font-size:12px;margin:8px 0 0">In the count lines, <b>{shown}</b> is the number of dishes showing, <b>{total}</b> the whole menu and <b>{q}</b> the word searched. Category titles and descriptions are changed with the pencil on each category.</p>' +
+      '<p class="err" role="alert"></p>' +
+      '<div class="acts"><button type="button" class="thm-btn alt" data-x="cancel">Cancel</button>' +
+      '<button type="submit" class="thm-btn">Save texts</button></div></form>');
+    document.body.appendChild(textDlg);
+    textDlg.querySelector('[data-x="cancel"]').addEventListener('click', function () { textDlg.close(); });
+    textDlg.querySelector('form').addEventListener('submit', function (e) {
+      e.preventDefault();
+      var f = e.target, err = textDlg.querySelector('.err'), btn = f.querySelector('[type=submit]');
+      var t = {};
+      ['allTitle', 'allDesc', 'results', 'resultsSearch', 'none', 'placeholder'].forEach(function (k) { t[k] = f.elements[k].value.trim(); });
+      btn.disabled = true; err.textContent = '';
+      saveMenu(T.getCats(), T.getDishes(), t).then(function () { textDlg.close(); say('Texts saved.'); })
+        .catch(function (ex) { err.textContent = ex.message; }).then(function () { btn.disabled = false; });
+    });
+    return textDlg;
+  }
+  function openTexts() {
+    var dlg = ensureTextDlg(), f = dlg.querySelector('form'), t = T.getTexts();
+    Object.keys(t).forEach(function (k) { if (f.elements[k]) f.elements[k].value = t[k]; });
     dlg.querySelector('.err').textContent = '';
     dlg.showModal();
   }
@@ -285,7 +338,7 @@
   function resetMenu() {
     if (!confirm('Replace the whole menu with the original 50-dish menu? Your added dishes and categories will be removed.')) return;
     var d = T.defaults();
-    saveMenu(d.categories, d.dishes).then(function () { say('Menu reset to the original.'); })
+    saveMenu(d.categories, d.dishes, d.texts).then(function () { say('Menu reset to the original.'); })
       .catch(function (ex) { say(ex.message, true); });
   }
 
