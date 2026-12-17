@@ -116,12 +116,12 @@
 
         <div class="hero-stats" aria-label="Menu highlights">
           <div class="hero-stat">
-            <b id="statTotal" data-key="menu.statTotalValue">50</b>
+            <b id="statTotal">50</b>
             <span data-key="menu.statTotalLabel">Total dishes</span>
           </div>
 
           <div class="hero-stat">
-            <b id="statSpecial" data-key="menu.statSpecialValue">5</b>
+            <b id="statSpecial">5</b>
             <span data-key="menu.statSpecialLabel">Chef’s specials</span>
           </div>
 
@@ -263,10 +263,12 @@
     </section>
   </aside>
 
-  <script>window.API_BASE_URL = "https://tandoori-backend-production.up.railway.app"</script>
   <script src="cart.js"></script>
+  <script>window.API_BASE_URL = "https://tandoori-backend-production.up.railway.app"</script>
   <script src="menu.js"></script>
+  <script>window.TH_MENU_MANAGED = true;</script>
   <script src="admin.js" defer></script>
+  <script src="menu-admin.js" defer></script>
 </body>
 
 </html>

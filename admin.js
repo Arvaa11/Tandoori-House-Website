@@ -4,6 +4,8 @@
 const IS_LOCAL = ["localhost", "127.0.0.1"].includes(location.hostname);
 const API_BASE = IS_LOCAL ? "http://localhost:4000" : (window.API_BASE_URL || "");
 const BACKEND_ENABLED = IS_LOCAL || Boolean(window.API_BASE_URL);
+/* On the menu page, menu.js + menu-admin.js manage dishes, categories and search. */
+const MENU_MANAGED = Boolean(window.TH_MENU_MANAGED);
 if (!BACKEND_ENABLED) {
   const st = document.createElement("style");
   st.textContent = ".admin-login-trigger{display:none !important}";
@@ -306,6 +308,7 @@ function normalizeFaqs(list) {
 }
 
 function extractExistingDomDishes() {
+  if (MENU_MANAGED) return [];
   const staticGrid = document.getElementById("mg");
   if (!staticGrid) return [];
 
@@ -350,6 +353,7 @@ function ensureDishIds(dishes) {
 }
 
 function syncDishCountsToStats() {
+  if (MENU_MANAGED) return;
   const totalCount = String(state.dishes.length);
   const specialCount = String(state.dishes.filter((d) => d.special).length);
   state.texts["menu.statTotalValue"] = totalCount;
@@ -605,6 +609,7 @@ function getSearchControls() {
 }
 
 function applyMenuFilters() {
+  if (MENU_MANAGED) return;
   const grid = document.getElementById("mg");
   if (!grid) return;
 
@@ -680,6 +685,7 @@ function applyMenuFilters() {
 }
 
 function bindMenuFilters() {
+  if (MENU_MANAGED) return;
   const catsWrap = document.getElementById("cats");
   if (catsWrap && catsWrap.dataset.filterBound !== "1") {
     catsWrap.dataset.filterBound = "1";
@@ -900,6 +906,7 @@ async function deleteCategory(catName) {
 }
 
 function renderCategories() {
+  if (MENU_MANAGED) return;
   const catsWrap = document.getElementById("cats");
   if (!catsWrap) return;
 
@@ -1048,6 +1055,7 @@ function bindAddToCartButtons(grid) {
 }
 
 function renderDishes() {
+  if (MENU_MANAGED) return;
   const grid = document.getElementById("mg");
   if (!grid) return;
 
@@ -1460,6 +1468,7 @@ function ensureFloatingBanner() {
   logoutActionBtn.addEventListener("click", async () => {
     isAdmin = false;
     await logoutAdminRequest();
+    window.dispatchEvent(new Event("th-admin-change"));
     applyTextsToPage();
     renderDishes();
     renderFaqs();
@@ -1750,6 +1759,7 @@ if (loginForm) {
       if (!isAdmin) throw new Error("Not authorized as admin");
       if (loginDialog) loginDialog.close();
       loginForm.reset();
+      window.dispatchEvent(new Event("th-admin-change"));
 
       if (state.dishes.length === 0) {
         const domDishes = extractExistingDomDishes();

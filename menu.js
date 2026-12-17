@@ -60,7 +60,7 @@
 
   var M = [
 
-    { n: 'Chicken Tikka', p: 750, c: 'grill', img: 'images/chicken tikka.jpg', sp: 'Medium', s: 1, d: 'Yogurt-marinated chicken, charred in the tandoor until smoky and juicy.' },
+    { n: 'Chicken Tikka', p: 750, c: 'grill', img: 'images/Chicken Tikka.jpg', sp: 'Medium', s: 1, d: 'Yogurt-marinated chicken, charred in the tandoor until smoky and juicy.' },
 
     { n: 'Seekh Kebab', p: 850, c: 'grill', img: 'images/seekh kebab.jpg', sp: 'Hot', s: 1, d: 'Hand-minced meat with fresh herbs, skewered and grilled over live coals.' },
 
@@ -162,9 +162,25 @@
 
   ];
 
+  /* ---------- Menu data helpers (menu can be changed by the admin) ---------- */
+  var ALL = CATS[0];
+  M.forEach(function (m, i) { m.id = 'dish-' + (i + 1); });
+  var DEFAULT_MENU = JSON.stringify({ categories: CATS.slice(1), dishes: M });
+  var IS_LOCAL = ['localhost', '127.0.0.1'].indexOf(location.hostname) > -1;
+  function getAPI() { return IS_LOCAL ? 'http://localhost:4000' : (window.API_BASE_URL || ''); }
+  function esc(v) { return String(v == null ? '' : v).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c] }) }
+  /* Pictures uploaded by the admin live on the backend; website pictures live in /images */
+  function imgSrc(u) {
+    u = String(u || '');
+    if (/^(https?:|data:)/i.test(u)) return u;
+    if (u.indexOf('/uploads/') === 0 || u.indexOf('uploads/') === 0) return getAPI() + (u.charAt(0) === '/' ? '' : '/') + u;
+    return u;
+  }
+  function catTitleOf(k) { var c = CATS.filter(function (x) { return x.k === k })[0]; return c ? c.t : '' }
+
   function dish(name) { return M.filter(function (m) { return m.n === name })[0] }
 
-  function serves(c) { return CATS.filter(function (x) { return x.k === c })[0].sv }
+  function serves(c) { var x = CATS.filter(function (y) { return y.k === c })[0]; return x ? x.sv : '' }
 
 
 
@@ -321,9 +337,11 @@
 
   /* ---------- Stats, search, categories and the card grid ---------- */
 
-  $('statTotal').textContent = M.length;
-
-  $('statSpecial').textContent = M.filter(function (m) { return m.s }).length;
+  function updateStats() {
+    $('statTotal').textContent = M.length;
+    $('statSpecial').textContent = M.filter(function (m) { return m.s }).length;
+  }
+  updateStats();
 
 
 
@@ -357,39 +375,42 @@ function spiceHTML(sp) {
     '<em>' + sp + '</em></div>';
 }
 
-  M.forEach(function (item) {
-    var d = document.createElement('div');
-    d.className = 'mi'; d.setAttribute('data-c', item.c); d.setAttribute('data-s', (item.n + ' ' + item.d).toLowerCase());
-    if (item.s) d.classList.add('special');
-    d.innerHTML =
-      '<div class="mi-pic">' + (item.s ? '<span class="mi-badge">Chef\u2019s special</span>' : '') +
-      '<img src="' + item.img + '" alt="' + item.n + '" loading="lazy" onerror="this.remove()"></div>' +
-      '<div class="mi-body"><h3>' + item.n + '</h3><div class="pr">' + money(item.p) + '</div>' +
-      '<button class="mi-add" type="button">Add to cart</button></div>' +
-      '<div class="mi-detail" aria-label="' + item.n + ' details"><span class="mi-detail-label">DISH DETAILS</span>' +
-      '<h4>' + item.n + '</h4><p>' + item.d + '</p>' +
-      '<div class="mi-detail-tags">' + (item.sp ? '<span>Spice: ' + item.sp + '</span>' : '') + (serves(item.c) ? '<span>' + serves(item.c) + '</span>' : '') + '</div>' +
-      '<div class="mi-detail-price">' + money(item.p) + '</div></div>'
-      '<div class="mi-body"><h3>' + item.n + '</h3>' + spiceHTML(item.sp) + '<div class="pr">' + money(item.p) + '</div>' ;
-    d.querySelector('.mi-add').addEventListener('click', function (e) {
-      e.stopPropagation();
-      var b = this; addToCart(item);
-      b.classList.add('done'); b.textContent = 'Added \u2713';
-      setTimeout(function () { b.classList.remove('done'); b.textContent = 'Add to cart' }, 1200);
+  function buildGrid() {
+    grid.innerHTML = '';
+    M.forEach(function (item) {
+      var d = document.createElement('div');
+      d.className = 'mi'; d.setAttribute('data-c', item.c); d.setAttribute('data-id', item.id);
+      d.setAttribute('data-s', (item.n + ' ' + catTitleOf(item.c)).toLowerCase());
+      if (item.s) d.classList.add('special');
+      d.innerHTML =
+        '<div class="mi-pic">' + (item.s ? '<span class="mi-badge">Chef\u2019s special</span>' : '') +
+        '<img src="' + esc(imgSrc(item.img)) + '" alt="' + esc(item.n) + '" loading="lazy" onerror="this.remove()"></div>' +
+        '<div class="mi-body"><h3>' + esc(item.n) + '</h3><div class="pr">' + money(item.p) + '</div>' +
+        '<button class="mi-add" type="button">Add to cart</button></div>' +
+        '<div class="mi-detail" aria-label="' + esc(item.n) + ' details"><span class="mi-detail-label">DISH DETAILS</span>' +
+        '<h4>' + esc(item.n) + '</h4><p>' + esc(item.d) + '</p>' +
+        '<div class="mi-detail-tags">' + (item.sp ? '<span>Spice: ' + esc(item.sp) + '</span>' : '') + (serves(item.c) ? '<span>' + esc(serves(item.c)) + '</span>' : '') + '</div>' +
+        '<div class="mi-detail-price">' + money(item.p) + '</div></div>';
+      d.querySelector('.mi-add').addEventListener('click', function (e) {
+        e.stopPropagation();
+        var b = this; addToCart({ n: item.n, p: item.p, img: imgSrc(item.img) });
+        b.classList.add('done'); b.textContent = 'Added \u2713';
+        setTimeout(function () { b.classList.remove('done'); b.textContent = 'Add to cart' }, 1200);
+      });
+      d.addEventListener('mouseenter', function () { placeDetail(d) });
+      d.addEventListener('focusin', function () { placeDetail(d) });
+      if (touch) d.addEventListener('click', function (e) {
+        if (e.target.closest('button')) return;
+        document.querySelectorAll('.mi.show').forEach(function (c) { if (c !== d) c.classList.remove('show') });
+        placeDetail(d); d.classList.toggle('show');
+      });
+      grid.appendChild(d);
     });
-    d.addEventListener('mouseenter', function () { placeDetail(d) });
-    d.addEventListener('focusin', function () { placeDetail(d) });
-    if (touch) d.addEventListener('click', function (e) {
-      if (e.target.closest('button')) return;
-      document.querySelectorAll('.mi.show').forEach(function (c) { if (c !== d) c.classList.remove('show') });
-      placeDetail(d); d.classList.toggle('show');
-    });
-    grid.appendChild(d);
-  });
+  }
 
   function apply(animate) {
 
-    var info = CATS.filter(function (c) { return c.k === state.k })[0], q = state.q.trim().toLowerCase(), n = 0;
+    var info = CATS.filter(function (c) { return c.k === state.k })[0] || (state.k = 'all', CATS[0]), q = state.q.trim().toLowerCase(), n = 0;
 
     catTitle.textContent = info.t; catDesc.textContent = info.d;
 
@@ -415,7 +436,9 @@ function spiceHTML(sp) {
 
   }
 
-  CATS.forEach(function (c) {
+  function buildCats() {
+    catsEl.innerHTML = '';
+    CATS.forEach(function (c) {
 
     var n = c.k === 'all' ? M.length : M.filter(function (m) { return m.c === c.k }).length;
 
@@ -423,13 +446,14 @@ function spiceHTML(sp) {
 
     b.type = 'button'; b.className = 'cat'; b.setAttribute('data-k', c.k); b.setAttribute('aria-pressed', 'false');
 
-    b.innerHTML = c.t + ' <span>(' + n + ')</span>';
+    b.innerHTML = esc(c.t) + ' <span>(' + n + ')</span>';
 
     b.addEventListener('click', function () { state.k = c.k; apply(true) });
 
     catsEl.appendChild(b);
 
   });
+  }
 
   qEl.addEventListener('input', function () { state.q = qEl.value; apply(false) });
 
@@ -447,6 +471,29 @@ function spiceHTML(sp) {
     note.textContent = 'Thank you! Your email app should open so you can send your message.';
   });
 
-  render();
-  apply(true);
+  /* ---------- Menu start-up, live updates and admin hooks ---------- */
+  var hooks = [];
+  function fire() { hooks.forEach(function (fn) { try { fn() } catch (e) { } }) }
+  function setMenu(cats, dishes) {
+    CATS = [ALL].concat(cats); M = dishes;
+    buildCats(); buildGrid(); updateStats(); apply(false); fire();
+  }
+  function loadRemote() {
+    var api = getAPI(); if (!api) return;
+    fetch(api + '/api/menu', { credentials: 'include' }).then(function (r) { return r.ok ? r.json() : null }).then(function (j) {
+      if (j && j.menu && Array.isArray(j.menu.categories) && Array.isArray(j.menu.dishes)) setMenu(j.menu.categories, j.menu.dishes);
+    }).catch(function () { });
+  }
+  window.THMenu = {
+    getAPI: getAPI, imgSrc: imgSrc, esc: esc,
+    getCats: function () { return JSON.parse(JSON.stringify(CATS.slice(1))) },
+    getDishes: function () { return JSON.parse(JSON.stringify(M)) },
+    defaults: function () { return JSON.parse(DEFAULT_MENU) },
+    setMenu: setMenu,
+    onRender: function (fn) { hooks.push(fn); try { fn() } catch (e) { } }
+  };
+
+  buildCats(); buildGrid(); render();
+  apply(true); fire();
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', loadRemote); else loadRemote();
 })();
