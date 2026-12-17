@@ -60,7 +60,7 @@
 
   var M = [
 
-    { n: 'Chicken Tikka', p: 750, c: 'grill', img: 'images/chicken tikka.jpg', sp: 'Medium', s: 1, d: 'Yogurt-marinated chicken, charred in the tandoor until smoky and juicy.' },
+    { n: 'Chicken Tikka', p: 750, c: 'grill', img: 'images/chicken tikka1.png', sp: 'Medium', s: 1, d: 'Yogurt-marinated chicken, charred in the tandoor until smoky and juicy.' },
 
     { n: 'Seekh Kebab', p: 850, c: 'grill', img: 'images/seekh kebab.jpg', sp: 'Hot', s: 1, d: 'Hand-minced meat with fresh herbs, skewered and grilled over live coals.' },
 

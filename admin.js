@@ -213,6 +213,12 @@ let quickAddDishDialog = null;
 let addCategoryDialog = null;
 let addFaqDialog = null;
 
+/* Exact names of the files in the "images" folder. Used to fix wrong capital letters.
+   If you add new pictures, add their exact names here too (only needed if the dish
+   data uses different capitals than the real file name). */
+const IMAGE_FILES = ["Achari Chicken Tikka.jpg", "Beef Seekh Kebab.jpg", "Butter Chicken.jpg", "Butter Naan.jpg", "Chana Masala.jpg", "Chapli Kebab.jpg", "Cheese Naan.jpg", "Chicken Biryani.jpg", "Chicken Handi.jpg", "Chicken Karahi.jpg", "Chicken Korma.jpg", "Chicken Pulao.jpg", "Chicken Tikka.jpg", "Chicken Tikka1.png", "Daal Makhni.jpg", "Dahi Kebab.jpg", "Gola Kebab.jpg", "Green Salad.jpg", "Gulab Jamun.jpg", "Haleem.jpg", "Hariyali Tikka.jpg", "Kalonji Naan.jpg", "Keema Naan.jpg", "Kheer.jpg", "Kulfi.jpg", "Lachha Paratha.jpg", "Mint Chutney.jpg", "Mint Margarita.jpg", "Mutton Biryani.jpg", "Mutton Boti.jpg", "Mutton Karahi.jpg", "Mutton Rogan Josh.jpg", "Nihari.jpg", "Palak Paneer.jpg", "Paneer Tikka.jpg", "Peshawari Naan.jpg", "Plain Naan.jpg", "Raita.jpg", "Roghni Naan.jpg", "Sweet Lassi.jpg", "Tandoori Prawns.jpg", "Tandoori Roti.jpg", "bihari kebab.jpg", "chicken afgani.jpg", "clay-oven.jpg", "cont.jpg", "contact-hero.jpeg", "contact.jpeg", "cook-fire.jpg", "cook-marinate.jpg", "cook-skewer.jpg", "e739e3705b842e5e14a9548b21d998b7.jpg", "family-hall.jpg", "fish takka1.jpg", "fish tikka.jpg", "food-hero.jpg", "food-hero1.jpg", "food-hero2.jpg", "food-hero3.jpg", "food-hero4.jpg", "food-hero5.jpg", "food-hero6.jpg", "food.jpg", "friends_gathering.jpeg", "garlic naan.jpg", "garlic naan1.jpg", "head chef.jpg", "lamb chops.jpg", "lamb chops1.jpg", "mallai boti.jpg", "menu-hero.jpg", "menu-hero1.jpg", "menu.jpg", "oven.jpg", "reservation-hero.jpeg", "reservation-side.jpeg", "review-form.jpeg", "reviews-center.jpeg", "reviews-hero.jpeg", "rishmi kebab.jpg", "seekh kebab.jpg", "tandoori chicken.jpg"];
+const IMAGE_LOOKUP = Object.fromEntries(IMAGE_FILES.map((f) => [f.toLowerCase(), f]));
+
 function resolveMediaUrl(url) {
   const clean = String(url || "").trim();
   if (!clean) return "";
@@ -224,7 +230,13 @@ function resolveMediaUrl(url) {
   if (clean.startsWith("/uploads/") || clean.startsWith("uploads/")) {
     return `${API_BASE}${clean.startsWith("/") ? "" : "/"}${clean}`;
   }
-  return clean.startsWith("/") ? clean : `/${clean}`;
+  const rel = clean.replace(/^\/+/, "");
+  if (rel.toLowerCase().startsWith("images/")) {
+    // Fix capital-letter mismatches (Vercel is case-sensitive, Windows is not)
+    const actual = IMAGE_LOOKUP[rel.slice(7).toLowerCase()];
+    if (actual) return `/images/${actual}`;
+  }
+  return `/${rel}`;
 }
 
 function escapeHtml(str) {
